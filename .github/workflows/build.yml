@@ -32,7 +32,18 @@ jobs:
           name: btlan-jar
           path: build/libs/*.jar
 
-      - name: Publish release
+      - name: Publish release (main)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: btlan 1.0.0
+          body: |
+            Minecraft 1.20.1 + Forge 47.4.3 蓝牙联机面板。
+            下载 btlan-1.0.0.jar 放进 mods 文件夹即可。
+          files: build/libs/*.jar
+
+      - name: Publish release (tag)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
