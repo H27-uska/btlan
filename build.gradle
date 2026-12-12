@@ -17,6 +17,12 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+// 让同一份源码在任何机器上产出字节完全相同的 jar，方便校验
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
 minecraft {
     mappings channel: 'official', version: '1.20.1'
 }
