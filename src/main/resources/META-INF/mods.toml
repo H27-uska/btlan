@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="All Rights Reserved"
+
+[[mods]]
+modId="btlan"
+version="${mod_version}"
+displayName="蓝牙联机面板"
+authors="local"
+description='''
+在没有共同 WiFi 时，用 Windows 蓝牙个人区域网（PAN）近距离联机。
+一键开房并把 IP:端口 复制到剪贴板；自动发现附近房间；也支持手动填地址进房。
+'''
+displayTest="IGNORE_SERVER_VERSION"
+clientSideOnly=true
+
+[[dependencies.btlan]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.btlan]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="CLIENT"
